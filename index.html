@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Tanlash Sayti</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    h1 { margin-top: 40px; }
+
+    .buttons {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 20px 40px;
+      margin: 20px;
+      font-size: 22px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .active-btn {
+      background: #22c55e;
+      color: black;
+    }
+
+    .passive-btn {
+      background: #38bdf8;
+      color: black;
+    }
+
+    .section {
+      display: none;
+      padding: 30px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 20px auto;
+      width: 300px;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .ad {
+      margin: 10px 0;
+      font-size: 14px;
+      color: #cbd5f5;
+    }
+
+    .chat {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #facc15;
+      color: black;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back {
+      margin-top: 30px;
+      display: inline-block;
+      cursor: pointer;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>O‘zingga mosini tanla</h1>
+
+  <div class="buttons" id="home">
+    <button class="active-btn" onclick="showSection('active')">Aktiv</button>
+    <button class="passive-btn" onclick="showSection('passive')">Passiv</button>
+  </div>
+
+  <!-- AKTIV -->
+  <div class="section" id="active">
+    <h2>Aktiv e’lonlar</h2>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200">
+      <div class="ad">E’lon: Muloqot uchun ochiqman</div>
+      <a class="chat" href="https://t.me/username" target="_blank">Muloqot</a>
+    </div>
+
+    <div class="back" onclick="goBack()">⬅ Orqaga</div>
+  </div>
+
+  <!-- PASSIV -->
+  <div class="section" id="passive">
+    <h2>Passiv e’lonlar</h2>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200">
+      <div class="ad">E’lon: Yangi tanishuvlar</div>
+      <a class="chat" href="https://t.me/username" target="_blank">Muloqot</a>
+    </div>
+
+    <div class="back" onclick="goBack()">⬅ Orqaga</div>
+  </div>
+
+  <script>
+    function showSection(type) {
+      document.getElementById("home").style.display = "none";
+      document.getElementById(type).style.display = "block";
+    }
+
+    function goBack() {
+      document.getElementById("active").style.display = "none";
+      document.getElementById("passive").style.display = "none";
+      document.getElementById("home").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
